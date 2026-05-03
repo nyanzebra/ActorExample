@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package theatre;
+
+service Service {
+  rpc Submit(SubmitRequest) returns (SubmitResponse);
+}
+
+message SubmitRequest {
+  string job_id = 1;
+  string upload_location = 2;
+  string action_name = 3;
+}
+
+message SubmitResponse {
+  string job_id = 1;
+  bool success = 2;
+  string message = 3;
+}
